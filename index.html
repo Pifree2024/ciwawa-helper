@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瓷娃娃关爱助手</title>
+
+<style>
+body{
+    font-family:"Microsoft YaHei",sans-serif;
+    background:#f5f9ff;
+    margin:0;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+}
+
+h1{
+    color:#4a7bd0;
+}
+
+button{
+    width:85%;
+    max-width:400px;
+    padding:15px;
+    margin:10px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    background:#6da8ff;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#4a7bd0;
+}
+
+.card{
+    margin-top:20px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    text-align:left;
+}
+
+input{
+    width:90%;
+    padding:12px;
+    font-size:16px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.record{
+    border-bottom:1px solid #ddd;
+    padding:10px 0;
+}
+
+.ai-box{
+    background:#eef6ff;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+ol li{
+    margin-bottom:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🦴 瓷娃娃关爱助手</h1>
+
+<button onclick="showHealth()">
+💙 今天哪里不舒服
+</button>
+
+<button onclick="showTips()">
+📌 温馨提示
+</button>
+
+<button onclick="showHistory()">
+📖 历史记录
+</button>
+
+<div id="content" class="card">
+欢迎来到瓷娃娃关爱助手 ❤️<br><br>
+记录身体情况，获得暖心鼓励与安全提醒。
+</div>
+
+</div>
+
+<script>
+
+function getAIResponse(text){
+
+    if(text.includes("腿")){
+
+        return `
+        💙 抱抱你。<br><br>
+
+        腿部不舒服会影响行动，
+        今天尽量减少走动，多休息。<br><br>
+
+        记得慢慢移动，
+        必要时请家人协助。<br><br>
+
+        希望你很快好起来🌈
+        `;
+    }
+
+    if(text.includes("手")){
+
+        return `
+        💙 辛苦了。<br><br>
+
+        手部疼痛可能会影响日常活动，
+        今天不要勉强自己做太多事情。<br><br>
+
+        适当休息也是一种勇敢❤️
+        `;
+    }
+
+    if(text.includes("腰")){
+
+        return `
+        💙 今天一定不太舒服吧。<br><br>
+
+        腰部不适时要注意休息，
+        避免久坐或突然用力。<br><br>
+
+        记得照顾好自己🌷
+        `;
+    }
+
+    if(text.includes("背")){
+
+        return `
+        💙 辛苦你了。<br><br>
+
+        背部不舒服的时候容易疲惫，
+        今天可以适当放松一下。<br><br>
+
+        不要给自己太大压力，
+        你已经很棒了🌈
+        `;
+    }
+
+    if(text.includes("疼")){
+
+        return `
+        💙 谢谢你记录自己的情况。<br><br>
+
+        身体疼痛的时候不要硬撑，
+        可以及时告诉家人。<br><br>
+
+        希望你能够舒服一些❤️
+        `;
+    }
+
+    return `
+    💙 谢谢你记录今天的身体状况。<br><br>
+
+    每一天都值得被认真对待。<br><br>
+
+    如果身体不舒服，
+    请及时告诉家人或医生。<br><br>
+
+    你已经很勇敢了🌈
+    `;
+}
+
+function showHealth(){
+
+    document.getElementById("content").innerHTML=`
+    <h2>💙 今天哪里不舒服？</h2>
+
+    <input
+    id="healthInput"
+    placeholder="例如：腿有点疼、腰不舒服">
+
+    <br><br>
+
+    <button onclick="saveHealth()">
+    提交
+    </button>
+    `;
+}
+
+function saveHealth(){
+
+    const text =
+    document.getElementById("healthInput").value;
+
+    if(text.trim()===""){
+        alert("请输入内容");
+        return;
+    }
+
+    const records =
+    JSON.parse(
+    localStorage.getItem("healthRecords")
+    ) || [];
+
+    const today =
+    new Date().toLocaleString();
+
+    records.push({
+        date:today,
+        content:text
+    });
+
+    localStorage.setItem(
+        "healthRecords",
+        JSON.stringify(records)
+    );
+
+    const aiResponse =
+    getAIResponse(text);
+
+    document.getElementById("content").innerHTML=`
+    <h2>✅ 记录成功</h2>
+
+    <div class="ai-box">
+    ${aiResponse}
+    </div>
+    `;
+}
+
+function showTips(){
+
+    const tips=[
+
+    "走路时注意观察周围环境。",
+    "上下楼梯时尽量扶好扶手。",
+    "避免剧烈运动和碰撞。",
+    "不要搬运过重物品。",
+    "家中尽量保持地面整洁。",
+    "定期进行身体检查。",
+    "遵医嘱补充营养。",
+    "身体不适时及时休息。",
+    "外出时最好有家人陪同。",
+    "感到疼痛时及时告诉家长或医生。"
+
+    ];
+
+    let html="<h2>📌 温馨提示</h2><ol>";
+
+    tips.forEach(t=>{
+        html+=`<li>${t}</li>`;
+    });
+
+    html+="</ol>";
+
+    document.getElementById("content").innerHTML=
+    html;
+}
+
+function showHistory(){
+
+    const records=
+    JSON.parse(
+    localStorage.getItem("healthRecords")
+    ) || [];
+
+    if(records.length===0){
+
+        document.getElementById("content").innerHTML=`
+        <h2>📖 历史记录</h2>
+        <p>暂无记录</p>
+        `;
+
+        return;
+    }
+
+    let html="<h2>📖 历史记录</h2>";
+
+    records.slice().reverse().forEach(item=>{
+
+        html+=`
+        <div class="record">
+        <strong>${item.date}</strong><br>
+        ${item.content}
+        </div>
+        `;
+    });
+
+    document.getElementById("content").innerHTML=
+    html;
+}
+
+</script>
+
+</body>
+</html>
