@@ -424,39 +424,46 @@ document.getElementById("content").innerHTML=html;
 /* ---------------- 无障碍医院 ---------------- */
 
 
+const provinces=[
+"北京市","上海市","天津市","重庆市",
+"广东省","浙江省","江苏省","山东省",
+"福建省","湖南省","湖北省","四川省",
+"河南省","河北省","江西省","广西壮族自治区"
+];
+
 function showHospital(){
 
 document.getElementById("content").innerHTML=`
 
 <h2>🏥 无障碍医院</h2>
 
-<p class="small">
+<select id="province" onchange="loadCities()">
 
-请选择省、市、区，然后搜索医院
+<option value="">请选择省份</option>
 
-</p>
-
-<input id="province"
-
-placeholder="例如：广东省">
+</select>
 
 <br><br>
 
-<input id="city"
+<select id="city" onchange="loadDistricts()">
 
-placeholder="例如：深圳市">
+<option value="">请选择城市</option>
+
+</select>
 
 <br><br>
 
-<input id="district"
+<select id="district">
 
-placeholder="例如：南山区">
+<option value="">请选择区县</option>
+
+</select>
 
 <br><br>
 
 <button onclick="searchHospital()">
 
-🔍 搜索医院
+搜索医院
 
 </button>
 
@@ -464,8 +471,104 @@ placeholder="例如：南山区">
 
 `;
 
-}
+loadProvinces();
 
+}
+async function loadProvinces(){
+
+const url=
+
+`https://restapi.amap.com/v3/config/district?keywords=中国&subdistrict=1&key=${WEB_KEY}`;
+
+const res=await fetch(url);
+
+const data=await res.json();
+
+let html='<option value="">请选择省份</option>';
+
+data.districts[0].districts.forEach(item=>{
+
+html+=`
+
+<option value="${item.name}">
+
+${item.name}
+
+</option>
+
+`;
+
+});
+
+document.getElementById("province").innerHTML=html;
+
+}
+async function loadCities(){
+
+const p=
+
+document.getElementById("province").value;
+
+const url=
+
+`https://restapi.amap.com/v3/config/district?keywords=${p}&subdistrict=1&key=${WEB_KEY}`;
+
+const res=await fetch(url);
+
+const data=await res.json();
+
+let html='<option>请选择城市</option>';
+
+data.districts[0].districts.forEach(c=>{
+
+html+=`
+
+<option value="${c.name}">
+
+${c.name}
+
+</option>
+
+`;
+
+});
+
+document.getElementById("city").innerHTML=html;
+
+}
+async function loadDistricts(){
+
+const city=
+
+document.getElementById("city").value;
+
+const url=
+
+`https://restapi.amap.com/v3/config/district?keywords=${city}&subdistrict=1&key=${WEB_KEY}`;
+
+const res=await fetch(url);
+
+const data=await res.json();
+
+let html='<option>请选择区县</option>';
+
+data.districts[0].districts.forEach(d=>{
+
+html+=`
+
+<option value="${d.name}">
+
+${d.name}
+
+</option>
+
+`;
+
+});
+
+document.getElementById("district").innerHTML=html;
+
+}
 
 
 
